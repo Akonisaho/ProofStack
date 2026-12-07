@@ -1,0 +1,31 @@
+# .NET
+bin/
+obj/
+TestResults/
+*.user
+.vs/
+
+# Node / Electron
+node_modules/
+electron-app/dist/
+electron-app/release/
+electron-app/coverage/
+
+# Env
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local run logs / scratch
+.web-run.log
+.worker-run.log
+docker/sandbox-test-template.csproj
+.neon
+.env
+.neon-conn-string.local
+neon.ts
+package.json
+package-lock.json
