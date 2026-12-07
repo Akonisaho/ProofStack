@@ -14,7 +14,13 @@ public class SmtpEmailSender(IConfiguration configuration, ILogger<SmtpEmailSend
         var host = configuration["Smtp:Host"] ?? "localhost";
         var port = configuration.GetValue<int?>("Smtp:Port") ?? 1025;
 
-        using var client = new SmtpClient(host, port);
+        // TLS is on unless explicitly disabled; the local Mailpit sink has no TLS, so the dev
+        // configuration sets Smtp:EnableSsl=false and only loopback hosts default to plain SMTP.
+        var isLoopback = host is "localhost" or "127.0.0.1" or "::1";
+        using var client = new SmtpClient(host, port)
+        {
+            EnableSsl = configuration.GetValue<bool?>("Smtp:EnableSsl") ?? !isLoopback,
+        };
         using var message = new MailMessage("no-reply@proofstack.test", toEmail, subject, htmlBody) { IsBodyHtml = true };
 
         try

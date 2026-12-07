@@ -29,8 +29,9 @@ public class BrevoEmailSender(HttpClient httpClient, IConfiguration configuratio
             using var response = await httpClient.PostAsJsonAsync("smtp/email", payload, cancellationToken);
             if (!response.IsSuccessStatusCode)
             {
-                var body = await response.Content.ReadAsStringAsync(cancellationToken);
-                logger.LogWarning("Brevo rejected an email to {Recipient}: {Status} {Body}", toEmail, response.StatusCode, body);
+                // The recipient address and the provider's response body are deliberately not logged:
+                // the address is personal data (POPIA) and the body can echo it back.
+                logger.LogWarning("Brevo rejected an email: HTTP {Status}", (int)response.StatusCode);
             }
         }
         catch (HttpRequestException ex)
