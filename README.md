@@ -465,7 +465,9 @@ wrong-owner access on each endpoint.
 
 GitHub Actions runs the backend build, format check and tests, the Electron lint, typecheck, test and build,
 Dockerfile linting, CodeQL, secret scanning, a NuGet and npm licence allow-list, Trivy and an SBOM on every
-pull request.
+pull request. Dependabot proposes weekly dependency updates and deliberately skips major-version jumps,
+which are upgraded by hand. CodeQL rules excluded after review are explained in
+[docs/SECURITY-NOTES.md](docs/SECURITY-NOTES.md).
 
 ## Current limits
 
