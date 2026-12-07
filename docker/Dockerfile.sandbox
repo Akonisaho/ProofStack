@@ -5,7 +5,7 @@
 #     --tmpfs /tmp:rw,size=64m,uid=10001,gid=10001,mode=1777 \
 #     --cap-drop ALL --security-opt no-new-privileges --pids-limit 256 \
 #     --memory 1g --cpus 1 --user 10001:10001 --env HOME=/work \
-#     -v <readonly-input>:/input:ro herproof-sandbox
+#     -v <readonly-input>:/input:ro proofstack-sandbox
 # The tmpfs uid/gid/mode are required, not cosmetic - a bare --tmpfs mount is root-owned, and without
 # them the entrypoint's own first write fails with "Permission denied" before reaching candidate code.
 # --env HOME=/work is required too: Docker Desktop on Windows has been observed leaking the host's own
@@ -22,7 +22,7 @@ WORKDIR /work
 # packages from nuget.org. Bake the exact pinned versions that scaffold uses into the image here, at
 # build time, when network is actually available - restore at runtime then resolves entirely from
 # this offline cache, never touches the network. sandbox-test-template.csproj's package versions must
-# stay in lockstep with src/HerProof.Application/Assessments/AssessmentSandboxProjectScaffold.cs.
+# stay in lockstep with src/ProofStack.Application/Assessments/AssessmentSandboxProjectScaffold.cs.
 COPY docker/sandbox-test-template.csproj /tmp/test-template/TestTemplate.csproj
 RUN mkdir -p /opt/nuget-cache \
     && dotnet restore /tmp/test-template/TestTemplate.csproj --packages /opt/nuget-cache \

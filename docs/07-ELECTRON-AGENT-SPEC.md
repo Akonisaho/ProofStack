@@ -17,7 +17,7 @@ and produces an integrity timeline for human review. It never decides anything a
 - Preload script exposes a tiny typed API through `contextBridge`. No generic `ipcRenderer` exposure.
 - IPC channels allow-listed with schema validation on every message (use zod). Reject unknown channels and shapes.
 - Strict CSP in the renderer HTML. No remote content. No `eval`.
-- Block navigation and new windows: `will-navigate` and `setWindowOpenHandler` deny by default, allow only the HerProof API origin through the main process.
+- Block navigation and new windows: `will-navigate` and `setWindowOpenHandler` deny by default, allow only the ProofStack API origin through the main process.
 - Disable remote module, `webviewTag: false`, `enableBlinkFeatures` unset.
 - TLS only to the configured API origin. Certificate pinning optional.
 - Sign in via system browser (OAuth code flow with PKCE). Store refresh token with `safeStorage`.
@@ -31,19 +31,19 @@ flowchart LR
     ui["UI: instructions, editor, timer, event panel"]
   end
   subgraph preload["Preload (contextBridge, typed API)"]
-    api["window.herproof: startSession, saveSnapshot, submit, onEvent"]
+    api["window.proofstack: startSession, saveSnapshot, submit, onEvent"]
   end
   subgraph main["Main process"]
     ipc["IPC allow-list and validation"]
     mon["Monitoring service: focus, devices, network"]
     q["Local event queue and snapshot store"]
-    sync["Sync client to HerProof API"]
+    sync["Sync client to ProofStack API"]
   end
   ui --> api --> ipc
   ipc --> q
   mon --> q
   q --> sync
-  sync --> cloud["HerProof API"]
+  sync --> cloud["ProofStack API"]
   mon --> ui
 ```
 

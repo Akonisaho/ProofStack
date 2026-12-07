@@ -38,7 +38,7 @@ Propose a sequenced plan for P01 to P18 as small PR-sized tasks. Do not write co
 
 ### P01 — Solution skeleton and CI
 ```
-Create the .NET solution structure from docs/01-ARCHITECTURE.md: src/HerProof.Domain, .Application, .Infrastructure,
+Create the .NET solution structure from docs/01-ARCHITECTURE.md: src/ProofStack.Domain, .Application, .Infrastructure,
 .Web (ASP.NET Core MVC + API), .AI, .AssessmentWorker, and tests/ projects for unit, application, integration, AI.
 Add global.json pinning the current LTS SDK, Directory.Build.props (nullable enabled, warnings as errors, analyzers),
 .editorconfig, packages.lock.json via RestorePackagesWithLockFile, Serilog, health endpoints (/healthz, /readyz),
@@ -111,7 +111,7 @@ Handle rate limits with backoff and caching. Add revoke. Integration tests with 
 ```
 Implement the Repository Analysis pipeline per docs/01 section 6, as a background job claimed from a Postgres-backed queue (FOR UPDATE SKIP LOCKED).
 Steps: ingest, Roslyn static analysis for C# (classes, interfaces, DI registrations, controllers, EF usage, tests), secret redaction,
-LLM analysis through IAIService returning JSON findings (schema in HerProof.AI/Models) with file and line references.
+LLM analysis through IAIService returning JSON findings (schema in ProofStack.AI/Models) with file and line references.
 Treat all repo text as untrusted data in the prompt. Validate schema, verify every file/line reference exists at the pinned commit, and discard findings that fail.
 Record model name, prompt version, input hash. Map findings to competencies as recommendations only. Never set Verified.
 Add a prompt-injection test repository fixture. Report progress to the UI.

@@ -5,7 +5,7 @@
 #     --tmpfs /tmp:rw,size=64m,uid=10001,gid=10001,mode=1777 \
 #     --cap-drop ALL --security-opt no-new-privileges --pids-limit 256 \
 #     --memory 1g --cpus 1 --user 10001:10001 --env HOME=/work \
-#     -v <readonly-input>:/input:ro herproof-sandbox-java
+#     -v <readonly-input>:/input:ro proofstack-sandbox-java
 FROM eclipse-temurin:21-jdk
 RUN useradd -u 10001 -m runner
 WORKDIR /work

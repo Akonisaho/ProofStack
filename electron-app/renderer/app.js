@@ -1,5 +1,5 @@
 // Plain renderer script (docs/07 section 10: "minimal framework"). Runs fully sandboxed — no Node,
-// no require — the only bridge to the main process is window.herproof, exposed by the preload script.
+// no require — the only bridge to the main process is window.proofstack, exposed by the preload script.
 
 const EVENT_LABELS = {
   assessment_started: "Assessment started",
@@ -84,7 +84,7 @@ async function createEditor() {
  */
 async function startTimer() {
   const timerEl = document.getElementById("timer");
-  const info = await window.herproof.getSessionInfo();
+  const info = await window.proofstack.getSessionInfo();
 
   if (!info || !info.startedAtUtc) {
     // No real session info available (offline, no token) — show an honest "unknown" rather than a
@@ -125,7 +125,7 @@ async function startTimer() {
 
 async function doSubmit() {
   const code = editor ? editor.getValue() : "";
-  await window.herproof.submit(code);
+  await window.proofstack.submit(code);
   if (timerHandle) {
     clearInterval(timerHandle);
   }
@@ -136,8 +136,8 @@ async function doSubmit() {
 }
 
 function wireNetworkEvents() {
-  window.addEventListener("offline", () => window.herproof.recordEvent({ eventType: "network_lost" }));
-  window.addEventListener("online", () => window.herproof.recordEvent({ eventType: "network_restored" }));
+  window.addEventListener("offline", () => window.proofstack.recordEvent({ eventType: "network_lost" }));
+  window.addEventListener("online", () => window.proofstack.recordEvent({ eventType: "network_restored" }));
 }
 
 /**
@@ -175,15 +175,15 @@ async function checkDevices(isInitialCheck) {
 
     if (!isInitialCheck) {
       if (cameras > lastDeviceCounts.cameras) {
-        window.herproof.recordEvent({ eventType: "camera_connected" });
+        window.proofstack.recordEvent({ eventType: "camera_connected" });
       } else if (cameras < lastDeviceCounts.cameras) {
-        window.herproof.recordEvent({ eventType: "camera_disconnected" });
+        window.proofstack.recordEvent({ eventType: "camera_disconnected" });
       }
 
       if (microphones > lastDeviceCounts.microphones) {
-        window.herproof.recordEvent({ eventType: "microphone_connected" });
+        window.proofstack.recordEvent({ eventType: "microphone_connected" });
       } else if (microphones < lastDeviceCounts.microphones) {
-        window.herproof.recordEvent({ eventType: "microphone_disconnected" });
+        window.proofstack.recordEvent({ eventType: "microphone_disconnected" });
       }
     }
 
@@ -201,12 +201,12 @@ function wireDeviceEvents() {
 
 async function main() {
   renderConsentList();
-  window.herproof.onEvent(appendEvent);
+  window.proofstack.onEvent(appendEvent);
   wireNetworkEvents();
   wireDeviceEvents();
 
   document.getElementById("consent-button").addEventListener("click", async () => {
-    await window.herproof.startSession();
+    await window.proofstack.startSession();
     document.getElementById("consent-screen").classList.add("hidden");
     document.getElementById("assessment-screen").classList.remove("hidden");
     await createEditor();

@@ -11,11 +11,11 @@ import { recordEventRequestSchema, type IntegrityEvent } from "../shared/events"
  * read from environment variables for now so the rest of the agent (queue, sync, hardening, UI) is
  * real and testable ahead of that. Never a placeholder for the hardening itself, only for sign-in. */
 const sessionContext = {
-  sessionId: process.env.HERPROOF_SESSION_ID ?? randomUUID(),
-  assessmentId: process.env.HERPROOF_ASSESSMENT_ID ?? randomUUID(),
-  candidateId: process.env.HERPROOF_CANDIDATE_ID ?? randomUUID(),
-  apiBaseUrl: process.env.HERPROOF_API_BASE_URL ?? "http://localhost:5299",
-  accessToken: process.env.HERPROOF_ACCESS_TOKEN ?? null,
+  sessionId: process.env.PROOFSTACK_SESSION_ID ?? randomUUID(),
+  assessmentId: process.env.PROOFSTACK_ASSESSMENT_ID ?? randomUUID(),
+  candidateId: process.env.PROOFSTACK_CANDIDATE_ID ?? randomUUID(),
+  apiBaseUrl: process.env.PROOFSTACK_API_BASE_URL ?? "http://localhost:5299",
+  accessToken: process.env.PROOFSTACK_ACCESS_TOKEN ?? null,
 };
 
 const queue = new EventQueue(
@@ -39,7 +39,7 @@ function recordEvent(eventType: IntegrityEvent["eventType"], metadata: Record<st
 
   // Principle #2 (docs/07 section 2): the candidate sees exactly what the assessor sees. Every
   // recorded event is pushed to the renderer's live panel the instant it's queued, not after sync.
-  mainWindow?.webContents.send("herproof:event-recorded", event);
+  mainWindow?.webContents.send("proofstack:event-recorded", event);
   return event;
 }
 
@@ -86,7 +86,7 @@ function createMainWindow(): BrowserWindow {
   return window;
 }
 
-ipcMain.handle("herproof:start-session", () => {
+ipcMain.handle("proofstack:start-session", () => {
   if (queue.hasUnfinishedSession()) {
     // Relaunch after a crash or power loss (docs/07 section 6): record it, don't blame the candidate.
     recordEvent("session_interrupted");
@@ -95,7 +95,7 @@ ipcMain.handle("herproof:start-session", () => {
   return recordEvent("assessment_started");
 });
 
-ipcMain.handle("herproof:record-event", (_event, payload: unknown) => {
+ipcMain.handle("proofstack:record-event", (_event, payload: unknown) => {
   const parsed = recordEventRequestSchema.safeParse(payload);
   if (!parsed.success) {
     return { ok: false };
@@ -105,7 +105,7 @@ ipcMain.handle("herproof:record-event", (_event, payload: unknown) => {
   return { ok: true };
 });
 
-ipcMain.handle("herproof:submit", async (_event, code: unknown) => {
+ipcMain.handle("proofstack:submit", async (_event, code: unknown) => {
   if (typeof code === "string") {
     await syncClient.submitCode(sessionContext.sessionId, code);
   }
@@ -113,9 +113,9 @@ ipcMain.handle("herproof:submit", async (_event, code: unknown) => {
   return recordEvent("assessment_submitted");
 });
 
-ipcMain.handle("herproof:get-events", () => queue.allOrdered());
+ipcMain.handle("proofstack:get-events", () => queue.allOrdered());
 
-ipcMain.handle("herproof:get-session-info", () => syncClient.fetchSessionInfo(sessionContext.sessionId));
+ipcMain.handle("proofstack:get-session-info", () => syncClient.fetchSessionInfo(sessionContext.sessionId));
 
 app.whenReady().then(() => {
   session.defaultSession.webRequest.onHeadersReceived((details, callback) => {

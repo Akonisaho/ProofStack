@@ -12,7 +12,7 @@ export interface SessionInfo {
 }
 
 /**
- * Batched upload to HerProof's integrity-events endpoint (docs/07 section 4: "sync to server every
+ * Batched upload to ProofStack's integrity-events endpoint (docs/07 section 4: "sync to server every
  * 30 seconds or on change when online"). Never throws on a network failure — offline is an expected,
  * routine state (docs/01 section 15: "Electron loses network -> local autosave and event queue,
  * resume and sync, record interruption"), not an error the candidate should see.

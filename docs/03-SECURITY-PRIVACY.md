@@ -1,4 +1,4 @@
-# HerProof — Security, Privacy and Responsible AI
+# ProofStack — Security, Privacy and Responsible AI
 
 Security is part of the architecture. This document is the baseline for design, code review and the security tests in CI.
 Not legal advice: get legal review for POPIA and consent wording before real users.
@@ -79,7 +79,7 @@ Camera and microphone are used only if the assessment rules require them, shown 
 
 ## 9. POPIA mapping (eight conditions of lawful processing)
 
-| Condition | HerProof implementation |
+| Condition | ProofStack implementation |
 |---|---|
 | Accountability | Named information officer, DPIA before launch, audit log |
 | Processing limitation | Collect only required fields, consent per purpose, optional fields clearly optional |
