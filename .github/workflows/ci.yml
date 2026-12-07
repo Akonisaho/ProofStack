@@ -68,7 +68,7 @@ jobs:
           path: TestResults/
 
   electron:
-    name: Electron lint, test, build
+    name: Electron and Docker
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
@@ -76,6 +76,11 @@ jobs:
         working-directory: electron-app
     steps:
       - uses: actions/checkout@v4
+      - name: Dockerfile lint
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: docker/Dockerfile.web
+          failure-threshold: warning
       - uses: actions/setup-node@v4
         with:
           node-version-file: electron-app/.nvmrc
@@ -89,23 +94,13 @@ jobs:
         run: npm audit --omit=dev --audit-level=high
       - run: npm run build
 
-  docker-lint:
-    name: Dockerfile lint
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: hadolint/hadolint-action@v3.1.0
-        with:
-          dockerfile: docker/Dockerfile.web
-          failure-threshold: warning
-
   # Single required check for branch protection
   ci-gate:
     name: CI gate
     if: always()
-    needs: [backend, electron, docker-lint]
+    needs: [backend, electron]
     runs-on: ubuntu-latest
     steps:
       - run: |
-          echo "backend=${{ needs.backend.result }} electron=${{ needs.electron.result }} docker=${{ needs.docker-lint.result }}"
-          test "${{ needs.backend.result }}" = "success" -a "${{ needs.electron.result }}" = "success" -a "${{ needs.docker-lint.result }}" = "success"
+          echo "backend=${{ needs.backend.result }} electron=${{ needs.electron.result }}"
+          test "${{ needs.backend.result }}" = "success" -a "${{ needs.electron.result }}" = "success"
