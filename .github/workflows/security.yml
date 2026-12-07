@@ -101,8 +101,7 @@ jobs:
 
   dependency-review:
     name: Dependency review
-    # Needs GitHub Advanced Security on private repositories, so it runs once the repository is public.
-    if: github.event_name == 'pull_request' && github.event.repository.private == false
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read
