@@ -11,7 +11,7 @@ describe("EventQueue", () => {
   let filePath: string;
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), "herproof-queue-test-"));
+    dir = mkdtempSync(join(tmpdir(), "proofstack-queue-test-"));
     filePath = join(dir, "events.json");
   });
 

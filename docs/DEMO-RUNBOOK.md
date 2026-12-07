@@ -15,20 +15,20 @@ and runs the seeder once (it's Development-only and runs automatically on first 
 finishes, start the app for real:
 
 ```
-dotnet run --project src/HerProof.Web
+dotnet run --project src/ProofStack.Web
 ```
 
 Demo accounts (all have password `Demo#Passw0rd!`):
 
 | Role | Email |
 |---|---|
-| Candidate (the household-budget story) | lerato@demo.herproof.test |
-| Candidate (pre-analysed repo + interview, see below) | anko@demo.herproof.test |
-| Candidate | keabetswe@demo.herproof.test |
-| Candidate | naledi@demo.herproof.test |
-| Recruiter | recruiter@demo.herproof.test |
-| Assessor | assessor@demo.herproof.test |
-| Bursary partner | bursarypartner@demo.herproof.test |
+| Candidate (the household-budget story) | lerato@demo.proofstack.test |
+| Candidate (pre-analysed repo + interview, see below) | anko@demo.proofstack.test |
+| Candidate | keabetswe@demo.proofstack.test |
+| Candidate | naledi@demo.proofstack.test |
+| Recruiter | recruiter@demo.proofstack.test |
+| Assessor | assessor@demo.proofstack.test |
+| Bursary partner | bursarypartner@demo.proofstack.test |
 
 Anko's `anko-task-tracker` repository, its analysis, and her Thandi interview are **pre-seeded**
 (`DbSeeder`, marked `IsDemoData`) — this is the instant fallback from step 3 below if GitHub or the
@@ -39,7 +39,7 @@ ever presented as a live result that isn't one.
 
 - [ ] Venue wifi tested; phone hotspot charged and its password written down, as the fallback network.
 - [ ] `docker ps` shows `docker-postgres-1` and `docker-mailpit-1` healthy.
-- [ ] `dotnet run --project src/HerProof.Web` starts clean, `http://localhost:5280/` loads.
+- [ ] `dotnet run --project src/ProofStack.Web` starts clean, `http://localhost:5280/` loads.
 - [ ] Logged into all seven demo accounts once each, just to confirm no lockouts from rehearsal.
 - [ ] `AI__ApiKey` set if the live-LLM beat (step 3) will be attempted for real; otherwise confirm
       `FakeAiService`'s output still reads sensibly for a cold, non-demo repository if someone submits
@@ -54,7 +54,7 @@ ever presented as a live result that isn't one.
 ## 2. The click path
 
 **1. Lerato — Gap-to-Proof, never a zero (20s)**
-Log in as `lerato@demo.herproof.test`. Go to **Opportunities → Women in Tech Bursary**. Point out the
+Log in as `lerato@demo.proofstack.test`. Go to **Opportunities → Women in Tech Bursary**. Point out the
 gap report: competencies she hasn't demonstrated show **"Not yet assessed"**, never a flat failure —
 say the line out loud: "we never turn missing evidence into a zero."
 
@@ -64,7 +64,7 @@ Still as Lerato: **Opportunities → Junior C# Developer**. Show the three-state
 (Met/NotMet/Unknown per rule).
 
 **3. Anko — repository + Thandi interview (60s)**
-Log in as `anko@demo.herproof.test`. Go to **Repositories**. Her `anko-task-tracker` repo is already
+Log in as `anko@demo.proofstack.test`. Go to **Repositories**. Her `anko-task-tracker` repo is already
 analysed — point at the **Demo data** badge and say so plainly: this is cached, not computed live,
 and the badge is how you'd always know. Click through to the interview at
 **Interviews → (her interview) → report**: code on one side (`TaskService.cs`), her answer on the
@@ -80,7 +80,7 @@ show the same event labelled "flag for review" — say explicitly: no automatic 
 section 5) and narrate over it.
 
 **5. Assessor verifies, Passport updates, QR scan (15s)**
-Log in as `assessor@demo.herproof.test`. Go to **Assessor dashboard**, open the pending item, show the
+Log in as `assessor@demo.proofstack.test`. Go to **Assessor dashboard**, open the pending item, show the
 **"AI suggestion (not a decision)"** badge clearly separated from the decision form, submit
 **Verified**. Switch back to the candidate (or a second logged-in tab) and open **My Skills Passport**
 — the new credential is there. Create a share link scoped to just that credential, show the QR code,
@@ -90,7 +90,7 @@ credential — no recordings, transcripts, private repo, contact details, integr
 **Bonus, if time remains: bursary application with attached credential**
 Back in Lerato's account, apply to **Women in Tech Bursary** with her verified credential attached (if
 she has one from a prior rehearsal) — or show it on Anko's account once step 5 has verified a
-competency for her. Log in as `bursarypartner@demo.herproof.test` and show the partner's applications
+competency for her. Log in as `bursarypartner@demo.proofstack.test` and show the partner's applications
 review page: the attached credential resolved to its competency name, evidence included, no file to
 download, no email required.
 

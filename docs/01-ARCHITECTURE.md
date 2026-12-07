@@ -1,10 +1,10 @@
-# HerProof — System Architecture
+# ProofStack — System Architecture
 
 Version 1.0 · Status: Design baseline for the SheCode hackathon MVP · Diagrams are Mermaid (render on GitHub and VS Code).
 
 ## 1. Context and goals
 
-HerProof turns opportunity requirements into independently verified candidate competencies.
+ProofStack turns opportunity requirements into independently verified candidate competencies.
 
 **Architecture drivers**
 1. Trustworthy evidence: every verified competency traces to assessment evidence and a named assessor.
@@ -26,7 +26,7 @@ flowchart LR
   ass["Assessor"]
   adm["Administrator"]
   pub["Anyone with a passport link"]
-  hp(("HerProof Platform"))
+  hp(("ProofStack Platform"))
   gh["GitHub API"]
   speech["Speech services: STT and TTS"]
   llm["LLM provider"]
@@ -51,12 +51,12 @@ flowchart TB
     br["Browser: Razor MVC views and JS, voice interview, dashboards"]
     el["Electron app: TypeScript, practical assessments and integrity events"]
   end
-  subgraph platform["HerProof platform (modular monolith)"]
-    web["HerProof.Web: MVC and Web API, auth, rate limits"]
+  subgraph platform["ProofStack platform (modular monolith)"]
+    web["ProofStack.Web: MVC and Web API, auth, rate limits"]
     app["Application layer: use cases, validators, DTOs"]
     dom["Domain: entities, rules, state machines"]
     infra["Infrastructure: EF Core, GitHub, storage, provider adapters"]
-    ai["HerProof.AI: agents, prompts, schemas, validators"]
+    ai["ProofStack.AI: agents, prompts, schemas, validators"]
     wk["AssessmentWorker: hosted service for async jobs"]
   end
   subgraph data["Data stores"]
@@ -148,7 +148,7 @@ sequenceDiagram
   actor R as Recruiter
   actor C as Candidate
   actor A as Assessor
-  participant H as HerProof
+  participant H as ProofStack
   R->>H: Create opportunity with required competencies and levels
   C->>H: Select opportunity
   H-->>C: Gap report: demonstrated, claimed, not assessed, not demonstrated

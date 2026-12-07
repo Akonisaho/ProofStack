@@ -1,0 +1,16 @@
+name: ProofStack CodeQL config
+# Third-party libraries copied into wwwroot/lib (Monaco, jQuery validation, Bootstrap) are scanned
+# by dependency tooling, not by our code analysis.
+paths-ignore:
+  - src/ProofStack.Web/wwwroot/lib
+
+# Reviewed false positives (see docs/SECURITY-NOTES.md):
+#  - cs/web/missing-token-validation: the Electron-agent endpoints use bearer-token auth with
+#    IgnoreAntiforgeryToken on purpose; the global AutoValidateAntiforgeryToken filter still protects
+#    every cookie-authenticated endpoint.
+#  - cs/sensitive-data-transmission: the only hit is the dev-only Mailpit sender (STUB HP-004).
+query-filters:
+  - exclude:
+      id: cs/web/missing-token-validation
+  - exclude:
+      id: cs/sensitive-data-transmission

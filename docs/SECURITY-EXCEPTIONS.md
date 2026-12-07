@@ -17,7 +17,7 @@ security-specific subset of it, read on its own for a security review.
 ## Security headers changed for the voice layer (not exceptions — deliberate, narrow changes)
 - `Permissions-Policy` microphone directive changed from `microphone=()` (disabled for everyone,
   including this origin — would have silently broken voice capture) to `microphone=(self)`. Camera and
-  geolocation remain denied; HerProof never uses either.
+  geolocation remain denied; ProofStack never uses either.
 - `Content-Security-Policy` gained `media-src 'self' blob:` for the `<audio>` element's blob: URL
   (TTS playback). `script-src 'self'` was kept as-is on purpose — the voice layer's JS lives in
   `wwwroot/js/interview-voice.js`, not an inline `<script>` block, specifically so this policy didn't

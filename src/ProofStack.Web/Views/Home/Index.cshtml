@@ -1,0 +1,199 @@
+@{
+    ViewData["Title"] = "ProofStack - Prove it with the code you already wrote";
+    ViewData["FullBleed"] = true;
+}
+
+<section class="lp-hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <span class="lp-eyebrow">Verified software skills, human-approved</span>
+                <h1>Your code. Your <em>proof</em>. Your career.</h1>
+                <p class="lp-lead">
+                    A self-taught developer submits their own GitHub repository. ProofStack reads the code,
+                    grounds a live interview in the exact lines they wrote, runs practical work in a sandbox,
+                    and has a qualified assessor verify what they can actually do: C#, Java, APIs, testing,
+                    the real stack employers hire for. No bootcamp certificate, no multiple-choice quiz.
+                    Just their code, their words, and a human who signs off.
+                </p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a asp-controller="Opportunities" asp-action="Index" class="btn-brand">Browse opportunities</a>
+                    <a href="#how-it-works" class="btn-brand-outline">See how verification works</a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="dev-mockup">
+                    <div class="code-panel">
+                        <div class="code-panel-chrome">
+                            <span class="mockup-dot"></span>
+                            <span class="mockup-dot"></span>
+                            <span class="mockup-dot"></span>
+                            <span class="code-panel-filename">OrderRepository.cs</span>
+                        </div>
+                        <div class="code-panel-body">
+                            <div class="code-line"><span class="tok-kw">public</span> <span class="tok-type">List</span>&lt;<span class="tok-type">Order</span>&gt; <span class="tok-fn">Find</span>(<span class="tok-type">string</span> customer)</div>
+                            <div class="code-line">{</div>
+                            <div class="code-line">&#8201;&#8201;<span class="tok-kw">var</span> sql = <span class="tok-str">"SELECT ... WHERE Name = '"</span> + customer;</div>
+                            <div class="code-line">&#8201;&#8201;<span class="tok-kw">return</span> _db.Orders.<span class="tok-fn">FromSqlRaw</span>(sql).<span class="tok-fn">ToList</span>();</div>
+                            <div class="code-line">&#8201;&#8201;<span class="tok-com">// Nolwazi: "Line 4 runs raw SQL. How do you keep user input out of it?"</span></div>
+                            <div class="code-line">}</div>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-card-head">
+                            <div>
+                                <span class="skill-card-title">Skills Passport</span>
+                                <div class="skill-card-id">PS-2026-F08C1741 &middot; Software Developer</div>
+                            </div>
+                            <span class="mockup-badge">&#10003; Verified</span>
+                        </div>
+                        <div class="skill-row">
+                            <span class="skill-name"><span class="skill-check">&#10003;</span> C#</span>
+                            <span class="skill-level">Verified &middot; L3</span>
+                        </div>
+                        <div class="skill-row">
+                            <span class="skill-name"><span class="skill-check">&#10003;</span> ASP.NET Core</span>
+                            <span class="skill-level">Verified &middot; L2</span>
+                        </div>
+                        <div class="skill-row">
+                            <span class="skill-name"><span class="skill-check">&#10003;</span> API development</span>
+                            <span class="skill-level">Verified &middot; L2</span>
+                        </div>
+                        <div class="skill-row">
+                            <span class="skill-name"><span class="skill-check">&#10003;</span> Testing</span>
+                            <span class="skill-level">Verified &middot; L2</span>
+                        </div>
+                        <div class="skill-row">
+                            <span class="skill-name"><span class="skill-check">&#10003;</span> SQL</span>
+                            <span class="skill-level">Verified &middot; L3</span>
+                        </div>
+                        <div class="skill-card-footer">
+                            <div>
+                                <span class="d-block fw-bold">Scan to open ProofStack</span>
+                                <span class="text-muted text-sm">This is a real, working QR code</span>
+                            </div>
+                            <img src="@Url.Action("BrandQr", "Home")" width="64" height="64" alt="QR code linking to ProofStack" class="mockup-qr-img" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="lp-strip">
+    <div class="container">
+        <div class="row g-3 text-center text-md-start">
+            <div class="col-6 col-md-3"><strong>Human sign-off</strong><span>Only an assessor can verify</span></div>
+            <div class="col-6 col-md-3"><strong>Your own code</strong><span>Questions cite your files and lines</span></div>
+            <div class="col-6 col-md-3"><strong>C# and Java</strong><span>Sandboxed practical assessments</span></div>
+            <div class="col-6 col-md-3"><strong>No biometric scoring</strong><span>Only what you say is assessed</span></div>
+        </div>
+    </div>
+</section>
+
+<section id="how-it-works" class="lp-band">
+    <div class="container">
+        <div class="lp-head">
+            <span class="lp-kicker">How it works</span>
+            <h2>From opportunity to verified proof</h2>
+            <p>Four steps. One human decision at the end. Nothing is ever assumed.</p>
+        </div>
+        <div class="row g-4 lp-steps">
+            <div class="col-md-6 col-lg-3">
+                <div class="lp-step"><span class="lp-step-n">1</span>
+                    <h3>Define the opportunity</h3>
+                    <p>An employer or bursary funder sets the real competencies and levels the role needs.</p></div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="lp-step"><span class="lp-step-n">2</span>
+                    <h3>See the real gap</h3>
+                    <p>Demonstrated, not yet assessed, or not demonstrated. Missing evidence is never scored as a zero.</p></div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="lp-step"><span class="lp-step-n">3</span>
+                    <h3>Prove it, twice over</h3>
+                    <p>Their own code is analysed, then a live conversation about it. Three questions, each about a different place in the repository.</p></div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="lp-step"><span class="lp-step-n">4</span>
+                    <h3>A human verifies</h3>
+                    <p>A qualified assessor reviews the evidence and makes the call. AI recommends. It never decides.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="lp-band lp-band-tint">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <span class="lp-kicker">Why it's trustworthy</span>
+                <h2>What employers and funders are actually buying</h2>
+                <p class="mb-0">
+                    A verified competency on ProofStack means a real assessor looked at real evidence,
+                    not a self-reported skill, not a multiple-choice score, not an AI guess.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a asp-controller="Home" asp-action="Privacy" class="btn-brand-outline">Read our data &amp; privacy principles</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="lp-band">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4"><div class="lp-feature"><h3>Evidence before verification</h3>
+                <p>No code path (AI, a score threshold, or an automated job) can ever mark a competency Verified. Only an authorised human assessor can, and every decision is permanently recorded.</p></div></div>
+            <div class="col-md-6 col-lg-4"><div class="lp-feature"><h3>Never a zero</h3>
+                <p>Missing evidence is labelled "not yet assessed," distinct from "assessed and not demonstrated." A skill gap is never mistaken for failure.</p></div></div>
+            <div class="col-md-6 col-lg-4"><div class="lp-feature"><h3>Two independent proofs</h3>
+                <p>Real repository code grounds a live conversation about it. Every question cites an actual file and line in their own work.</p></div></div>
+            <div class="col-md-6 col-lg-4"><div class="lp-feature"><h3>Transparent, never punitive</h3>
+                <p>During a timed practical, the candidate sees the exact same integrity log an assessor does. Flags for review, never automatic penalties.</p></div></div>
+            <div class="col-md-6 col-lg-4"><div class="lp-feature"><h3>Fair by design</h3>
+                <p>Only the content of an answer is ever assessed, never accent, pronunciation, appearance or fluency.</p></div></div>
+            <div class="col-md-6 col-lg-4"><div class="lp-feature"><h3>Private by default</h3>
+                <p>Consent is recorded, private repositories and recordings are never exposed, and a passport link shows only verified results.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="lp-cta">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <span class="lp-eyebrow">For engineering teams &amp; bursary providers</span>
+                <h2>Hire from real code, not a CV</h2>
+                <p class="mb-0">
+                    Define the stack and the level a role actually needs. See candidates whose C# and
+                    Java work has already been analysed in their own repository, explained live, and
+                    signed off by a qualified human assessor, before you ever schedule an interview.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a asp-controller="Partner" asp-action="Index" class="btn-brand">Partner with us</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        (function () {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+            var targets = document.querySelectorAll('.lp-head, .lp-step, .lp-feature, .lp-strip .col-6, .lp-band-tint .row, .lp-cta .row');
+            document.documentElement.classList.add('reveal-ready');
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+            }, { threshold: 0.15 });
+            targets.forEach(function (el, i) {
+                el.classList.add('lp-reveal');
+                el.style.transitionDelay = ((i % 4) * 90) + 'ms';
+                io.observe(el);
+            });
+        })();
+    </script>
+}
