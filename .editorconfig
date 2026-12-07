@@ -14,7 +14,7 @@ indent_size = 2
 [*.{ts,tsx,js,jsx}]
 indent_size = 2
 
-[src/HerProof.Infrastructure/Migrations/**.cs]
+[src/ProofStack.Infrastructure/Migrations/**.cs]
 generated_code = true
 
 [*.cs]

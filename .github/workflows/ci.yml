@@ -40,27 +40,27 @@ jobs:
         with:
           global-json-file: global.json
       - name: Restore
-        run: dotnet restore HerProof.sln
+        run: dotnet restore ProofStack.sln
       - name: Format check
-        run: dotnet format HerProof.sln --verify-no-changes --no-restore
+        run: dotnet format ProofStack.sln --verify-no-changes --no-restore
       - name: Build (warnings are errors)
-        run: dotnet build HerProof.sln --no-restore --configuration Release -warnaserror
+        run: dotnet build ProofStack.sln --no-restore --configuration Release -warnaserror
       - name: Vulnerable packages gate
         run: |
-          dotnet list HerProof.sln package --vulnerable --include-transitive 2>&1 | tee vuln.txt
+          dotnet list ProofStack.sln package --vulnerable --include-transitive 2>&1 | tee vuln.txt
           if grep -q "has the following vulnerable packages" vuln.txt; then
             echo "Vulnerable NuGet packages found"; exit 1
           fi
       - name: Test with coverage
         run: >
-          dotnet test HerProof.sln --no-build --configuration Release
+          dotnet test ProofStack.sln --no-build --configuration Release
           --collect:"XPlat Code Coverage" --results-directory ./TestResults
           --logger "trx;LogFileName=results.trx"
       - name: EF migrations are up to date
         if: ${{ hashFiles('.config/dotnet-tools.json') != '' }}
         run: |
           dotnet tool restore
-          dotnet ef migrations has-pending-model-changes -p src/HerProof.Infrastructure -s src/HerProof.Web
+          dotnet ef migrations has-pending-model-changes -p src/ProofStack.Infrastructure -s src/ProofStack.Web
       - uses: actions/upload-artifact@v4
         if: always()
         with:

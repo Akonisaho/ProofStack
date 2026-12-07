@@ -8,24 +8,24 @@ import type { SessionInfo } from "../main/syncClient";
  * the main process's own (equally strict) validation — defence in depth, not redundant.
  */
 const api = {
-  startSession: (): Promise<IntegrityEvent> => ipcRenderer.invoke("herproof:start-session"),
+  startSession: (): Promise<IntegrityEvent> => ipcRenderer.invoke("proofstack:start-session"),
 
   recordEvent: (request: RecordEventRequest): Promise<{ ok: boolean }> => {
     const parsed = recordEventRequestSchema.parse(request);
-    return ipcRenderer.invoke("herproof:record-event", parsed);
+    return ipcRenderer.invoke("proofstack:record-event", parsed);
   },
 
-  submit: (code: string): Promise<IntegrityEvent> => ipcRenderer.invoke("herproof:submit", code),
+  submit: (code: string): Promise<IntegrityEvent> => ipcRenderer.invoke("proofstack:submit", code),
 
-  getEvents: (): Promise<IntegrityEvent[]> => ipcRenderer.invoke("herproof:get-events"),
+  getEvents: (): Promise<IntegrityEvent[]> => ipcRenderer.invoke("proofstack:get-events"),
 
-  getSessionInfo: (): Promise<SessionInfo | null> => ipcRenderer.invoke("herproof:get-session-info"),
+  getSessionInfo: (): Promise<SessionInfo | null> => ipcRenderer.invoke("proofstack:get-session-info"),
 
   onEvent: (callback: (event: IntegrityEvent) => void): void => {
-    ipcRenderer.on("herproof:event-recorded", (_ipcEvent, event: IntegrityEvent) => callback(event));
+    ipcRenderer.on("proofstack:event-recorded", (_ipcEvent, event: IntegrityEvent) => callback(event));
   },
 };
 
-export type HerProofBridge = typeof api;
+export type ProofStackBridge = typeof api;
 
-contextBridge.exposeInMainWorld("herproof", api);
+contextBridge.exposeInMainWorld("proofstack", api);

@@ -1,7 +1,7 @@
-# CLAUDE.md — HerProof project memory (read this first, every session)
+# CLAUDE.md — ProofStack project memory (read this first, every session)
 
 ## What we are building
-HerProof is an AI-assisted competency verification and opportunity platform for women in South Africa
+ProofStack is an AI-assisted competency verification and opportunity platform for women in South Africa
 (software development first). Journey: Opportunity -> Skills Gap -> Repository -> AI voice interview
 -> Practical assessment (Electron) -> Human verification -> Skills Passport -> Opportunities and bursaries.
 
@@ -40,10 +40,10 @@ AI, speech, and storage are behind interfaces (IAIService, ISpeechToText, ITextT
 - Time via IClock, IDs via Guid, money not relevant. UTC everywhere.
 
 ## Commands (keep this section accurate as the repo evolves)
-- Restore/build: dotnet build HerProof.sln -warnaserror
-- Test: dotnet test HerProof.sln --collect:"XPlat Code Coverage"
-- Format check: dotnet format HerProof.sln --verify-no-changes
-- Migrations: dotnet ef migrations add <Name> -p src/HerProof.Infrastructure -s src/HerProof.Web
+- Restore/build: dotnet build ProofStack.sln -warnaserror
+- Test: dotnet test ProofStack.sln --collect:"XPlat Code Coverage"
+- Format check: dotnet format ProofStack.sln --verify-no-changes
+- Migrations: dotnet ef migrations add <Name> -p src/ProofStack.Infrastructure -s src/ProofStack.Web
 - Run stack: docker compose -f docker/docker-compose.yml up -d  (postgres, minio, mailpit)
 - Electron: cd electron-app && npm ci && npm run dev | npm test | npm run lint | npm run typecheck
 

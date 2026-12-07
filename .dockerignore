@@ -8,3 +8,4 @@ electron-app/
 .neon/
 *.log
 docker/sandbox-test-template.csproj
+!docker/sandbox-test-template.csproj

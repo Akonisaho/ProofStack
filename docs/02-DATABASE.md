@@ -1,4 +1,4 @@
-# HerProof — Database Design
+# ProofStack — Database Design
 
 PostgreSQL + EF Core. snake_case table and column names (use `UseSnakeCaseNamingConvention`). UUID primary keys. UTC timestamps.
 

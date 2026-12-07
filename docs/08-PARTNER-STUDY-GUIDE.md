@@ -1,7 +1,7 @@
 # Partner Study Guide
 
-## Explain HerProof in 2 minutes
-HerProof is a verification pipeline. An employer or bursary posts an opportunity with required competencies and levels.
+## Explain ProofStack in 2 minutes
+ProofStack is a verification pipeline. An employer or bursary posts an opportunity with required competencies and levels.
 A candidate picks it and gets a gap report. The report separates what she has demonstrated, what she has only claimed,
 and what she has not yet been assessed on. She can add non-traditional experience (caregiving, community work) and the
 system suggests competency mappings she confirms.

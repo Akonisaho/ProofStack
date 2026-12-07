@@ -21,10 +21,10 @@ until docker compose -f docker/docker-compose.yml exec -T postgres pg_isready -U
 done
 
 echo "==> Applying migrations..."
-dotnet ef database update -p src/HerProof.Infrastructure -s src/HerProof.Web
+dotnet ef database update -p src/ProofStack.Infrastructure -s src/ProofStack.Web
 
 echo "==> Starting the web app once to run DbSeeder (Development only), then stopping it..."
-ASPNETCORE_ENVIRONMENT=Development dotnet run --project src/HerProof.Web --urls http://localhost:5280 &
+ASPNETCORE_ENVIRONMENT=Development dotnet run --project src/ProofStack.Web --urls http://localhost:5280 &
 APP_PID=$!
 for _ in $(seq 1 30); do
   if curl -s -o /dev/null http://localhost:5280/; then
@@ -36,4 +36,4 @@ kill "$APP_PID" 2>/dev/null || true
 wait "$APP_PID" 2>/dev/null || true
 
 echo "==> Demo data reset. Start the app for real with:"
-echo "    dotnet run --project src/HerProof.Web"
+echo "    dotnet run --project src/ProofStack.Web"

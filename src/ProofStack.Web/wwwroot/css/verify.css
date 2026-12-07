@@ -1,0 +1,173 @@
+/* Standalone public verify page: no shared _Layout, so its own small stylesheet.
+   Same "evidence ledger" language as brand.css: paper, ink, one signal colour. */
+:root {
+  --v-paper: #f3efe4;
+  --v-surface: #fbf9f2;
+  --v-ink: #17160f;
+  --v-ink-muted: #4f4c42;
+  --v-rule: #d3ccb8;
+  --v-accent: #c0391a;
+  --v-success: #1c6a45;
+  --v-success-soft: #d9eadf;
+}
+
+body {
+  font-family: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  color: var(--v-ink);
+  background: var(--v-paper);
+  margin: 0;
+  padding: 2.5rem 1.25rem;
+  line-height: 1.55;
+}
+
+h1, h2, h3 {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.verify-card {
+  max-width: 36rem;
+  margin: 0 auto;
+  background: var(--v-surface);
+  border: 1px solid var(--v-ink);
+  box-shadow: 8px 8px 0 var(--v-ink);
+  overflow: hidden;
+}
+
+.verify-header {
+  padding: 1.5rem 2rem 1.1rem;
+  border-bottom: 1px solid var(--v-ink);
+}
+
+.verify-wordmark {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+}
+
+.verify-wordmark span {
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-weight: 500;
+  font-size: 0.82em;
+  letter-spacing: -0.04em;
+  color: var(--v-accent);
+}
+
+.verify-note {
+  color: var(--v-ink-muted);
+  font-size: 0.85rem;
+  margin: 0.75rem 0 0;
+}
+
+.verify-body {
+  padding: 1.75rem 2rem 2rem;
+}
+
+.verify-candidate h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.6rem;
+}
+
+.verify-passport-number {
+  color: var(--v-ink-muted);
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 0.82rem;
+}
+
+.verify-section-label {
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--v-accent);
+  margin: 1.75rem 0 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--v-ink);
+}
+
+.verify-credential {
+  border: 1px solid var(--v-ink);
+  padding: 1rem 1.1rem;
+  margin-bottom: 0.9rem;
+  background: #fff;
+}
+
+.verify-credential-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.verify-credential-name {
+  font-weight: 600;
+}
+
+.verify-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--v-success);
+  border: 2px solid var(--v-success);
+  padding: 0.12rem 0.5rem;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.verify-credential-meta {
+  color: var(--v-ink-muted);
+  font-size: 0.85rem;
+  margin-top: 0.4rem;
+}
+
+.verify-footer {
+  background: #e9e3d2;
+  border-top: 1px solid var(--v-ink);
+  padding: 1rem 2rem;
+  color: var(--v-ink-muted);
+  font-size: 0.8rem;
+}
+
+/* --- Interview certificate verify page --- */
+.verify-certificate {
+  outline: 1px solid var(--v-ink);
+  outline-offset: 5px;
+}
+
+.verify-competency-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.verify-competency-pill {
+  display: inline-block;
+  border: 1px solid var(--v-ink);
+  background: #fff;
+  color: var(--v-ink);
+  padding: 0.2rem 0.7rem;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+@media (max-width: 575.98px) {
+  .verify-card {
+    box-shadow: 4px 4px 0 var(--v-ink);
+  }
+
+  .verify-header,
+  .verify-body,
+  .verify-footer {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}

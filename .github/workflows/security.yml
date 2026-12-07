@@ -51,12 +51,12 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           global-json-file: global.json
-      - run: dotnet restore HerProof.sln
+      - run: dotnet restore ProofStack.sln
       - name: Check licenses against allow-list
         run: |
           dotnet tool install --global nuget-license
           export PATH="$PATH:$HOME/.dotnet/tools"
-          nuget-license -i HerProof.sln -t -a licenses/allowed-licenses.json
+          nuget-license -i ProofStack.sln -t -a licenses/allowed-licenses.json
         # Flags can differ by tool version. Run "nuget-license --help" locally once and adjust.
 
   license-npm:
@@ -100,7 +100,7 @@ jobs:
       - uses: anchore/sbom-action@v0
         with:
           format: cyclonedx-json
-          artifact-name: herproof-sbom.cdx.json
+          artifact-name: proofstack-sbom.cdx.json
 
   security-gate:
     name: Security gate

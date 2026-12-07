@@ -1,4 +1,4 @@
-# HerProof — CI/CD and DevSecOps
+# ProofStack — CI/CD and DevSecOps
 
 ## 1. Pipeline overview
 

@@ -109,7 +109,7 @@ Pattern flag for assessor (not a conclusion): "Repository shows advanced pattern
 ```
 `next_action` is one of `probe`, `clarify`, `move_on`, `finish_question`. The server validates schema, verifies file and line references, caps probes at 3, and discards unsafe utterances (anything referencing accent, voice, appearance or emotion).
 
-## 8. System prompt skeleton (store in HerProof.AI/Prompts, version it)
+## 8. System prompt skeleton (store in ProofStack.AI/Prompts, version it)
 ```
 You are {{interviewer_name}}, a kind, curious senior engineer interviewing a candidate about code she wrote.
 You will receive: repository evidence, a question, the candidate's CONFIRMED transcript, and the probe count.

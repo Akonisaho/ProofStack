@@ -1,11 +1,11 @@
-# HerProof — Pitch Pack
+# ProofStack — Pitch Pack
 
 > Working name for the AI interviewer: **Thandi** (change in one config value). Confirm the meaning of any
 > isiZulu/Setswana name with a first-language speaker before it appears on a slide.
 
 ## 1. Positioning
 
-**One-liner:** HerProof lets a woman prove what she can do, with evidence an employer or bursary can trust,
+**One-liner:** ProofStack lets a woman prove what she can do, with evidence an employer or bursary can trust,
 whether or not she has a degree, a CV, or an unbroken career.
 
 **Tagline:** Her skills. Her proof. Her future.
@@ -16,7 +16,7 @@ Also touches: *Unpaid care and time pressure* (Beyond Employment recognises care
 *Digital access and skills gaps* (learning pathways, low-bandwidth resilience, partner hubs for device access).
 
 **The sentence that frames everything:** Existing tools help employers screen candidates.
-HerProof helps candidates prove themselves.
+ProofStack helps candidates prove themselves.
 
 ## 2. The differentiators (say these, show these)
 
@@ -49,13 +49,13 @@ Degrees don't prove practical ability. And self-taught developers have no indepe
 any of these. [STAT — insert one verified South African youth/women unemployment or tech-representation figure, with source.]"
 
 **[1:00-1:30] A — Solution**
-"HerProof turns requirements into proof. An employer or bursary defines what it needs. We show a woman exactly
+"ProofStack turns requirements into proof. An employer or bursary defines what it needs. We show a woman exactly
 where she stands, help her close the gap, and then test what she can really do, through her own code, a
 conversation about it, and a live practical. A human assessor signs off. She walks away with a Skills Passport
 anyone can verify."
 
 **[1:30-3:45] B and C — Live demo (2 min 15 s, rehearse to the second)**
-1. (B, 20 s) Lerato adds "managing a household budget for six years". HerProof suggests *Financial management*
+1. (B, 20 s) Lerato adds "managing a household budget for six years". ProofStack suggests *Financial management*
    and *Planning*. "Suggested, not awarded. She confirms, and evidence is requested."
 2. (B, 20 s) Candidate picks the Junior C# Developer opportunity. Gap report appears. Point at "Not yet assessed"
    versus "Not demonstrated": "We never turn missing evidence into a zero."
@@ -80,12 +80,12 @@ an SBOM. POPIA shaped how we handle consent, recordings and retention."
 
 **[4:45-5:00] A — Impact and ask**
 "Employers and bursary funders pay to find verified talent. Women never pay to prove themselves.
-We want pilots with GirlCode-style programmes and one bursary provider. HerProof: her skills, her proof, her future."
+We want pilots with GirlCode-style programmes and one bursary provider. ProofStack: her skills, her proof, her future."
 [Business model detail: spec section 28.]
 
 ## 4. Slide outline (12 slides, one idea each)
 
-1. Title: HerProof + tagline + team.
+1. Title: ProofStack + tagline + team.
 2. Lerato and Naledi (the story, two faces, one line each).
 3. The four barriers (icons, four words each).
 4. The idea: Requirement -> Gap -> Proof -> Verify -> Passport -> Opportunity (one flow graphic).
@@ -93,7 +93,7 @@ We want pilots with GirlCode-style programmes and one bursary provider. HerProof
 6. How Thandi works (speak, listen, adapt, cite code, honest result).
 7. How the integrity agent works (consent, transparent log, never auto-fail).
 8. Evidence before verification (AI recommends, human decides, audit trail).
-9. Landscape: what exists vs what HerProof adds (table, section 6 below).
+9. Landscape: what exists vs what ProofStack adds (table, section 6 below).
 10. Fair, private, secure (fairness commitments, POPIA, sandbox, pipeline).
 11. Business model and who pays.
 12. Roadmap and ask (pilot partners, more careers beyond software).
@@ -109,7 +109,7 @@ We want pilots with GirlCode-style programmes and one bursary provider. HerProof
 
 ## 6. Landscape (verified in research on 22 Nov 2026, re-check before presenting)
 
-| Existing | What it does | Gap HerProof fills |
+| Existing | What it does | Gap ProofStack fills |
 |---|---|---|
 | HackerEarth OnScreen and similar AI interviewers | Structured AI interviews, ID verification, proctoring, scorecards for employers | Questions come from a bank, not the candidate's own repo. Built for employer screening, not candidate advancement. |
 | HackerRank AI interviewer | Candidates work in a real code repository with an AI assistant | Tests working in a repo, not explaining one's own work. |

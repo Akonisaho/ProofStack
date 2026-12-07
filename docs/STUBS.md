@@ -6,10 +6,10 @@ real implementation.
 
 | ID | Where | What's stubbed | Replaced in |
 |---|---|---|---|
-| HP-001 | src/HerProof.Web/Program.cs | Home page is the default MVC template page, not the real landing page | P04+ |
-| HP-002a | src/HerProof.Web/Program.cs | `/readyz` does not check the database connection | P02 follow-up |
-| HP-002b | src/HerProof.Infrastructure | No DB-level FK constraints or UPDATE/DELETE privilege restrictions for most tables; append-only is enforced only by `AppendOnlyInterceptor` in the app layer, and referential integrity for most relations is enforced in the Application layer, not by the database | P02 follow-up / P17 hardening |
-| HP-004 | src/HerProof.Infrastructure/Notifications/SmtpEmailSender.cs | Plain SMTP to Mailpit, no auth/TLS, failures swallowed with a log warning | Before any real deployment |
+| HP-001 | src/ProofStack.Web/Program.cs | Home page is the default MVC template page, not the real landing page | P04+ |
+| HP-002a | src/ProofStack.Web/Program.cs | `/readyz` does not check the database connection | P02 follow-up |
+| HP-002b | src/ProofStack.Infrastructure | No DB-level FK constraints or UPDATE/DELETE privilege restrictions for most tables; append-only is enforced only by `AppendOnlyInterceptor` in the app layer, and referential integrity for most relations is enforced in the Application layer, not by the database | P02 follow-up / P17 hardening |
+| HP-004 | src/ProofStack.Infrastructure/Notifications/SmtpEmailSender.cs | Plain SMTP to Mailpit, no auth/TLS, failures swallowed with a log warning | Before any real deployment |
 | HP-006 | MFA for Assessor/Administrator | Not implemented (docs/03 section 3 explicitly allows deferring this pre-launch) | Before any real deployment |
 | HP-012 | electron-app/src/main.ts, renderer/index.html | Electron app is a bare shell: no consent screen, timer, Monaco editor, autosave or sync | P12 (Phase 2/3) |
 | HP-013 | electron-app/src/main.ts | Integrity events are validated but not persisted to a local encrypted queue or synced to the Web API | P12/P13 (Phase 3) |
@@ -17,11 +17,11 @@ real implementation.
 | HP-008 | Opportunities UI | Plain server-rendered forms, no dropdown validation beyond HTML attributes, no edit/delete of existing requirements or rules | Polish later if time allows |
 | HP-009 | GapToProofEngine | Generates a fresh GapReport on every page view rather than caching/reusing one; fine at hackathon scale, would need throttling for real traffic | Revisit if needed |
 | HP-011 | GitHub integration | Private repo access via GitHub App/OAuth not built; public repo URL submission only | When real GitHub App credentials exist |
-| HP-015 | HerProof.AI | No real LLM key configured in this environment; `FakeAiService` is the active provider. Real `AnthropicAiService` is fully implemented and wired, untested against the live API (no key available here) | Once a real `AI__ApiKey` is set |
+| HP-015 | ProofStack.AI | No real LLM key configured in this environment; `FakeAiService` is the active provider. Real `AnthropicAiService` is fully implemented and wired, untested against the live API (no key available here) | Once a real `AI__ApiKey` is set |
 | HP-016 | RepositoryAnalysisBackgroundService | Single polling instance, 5s fixed interval, no exponential backoff or dead-letter handling for repeatedly-failing analyses | P17 hardening if needed |
 | HP-017 | RepositoryAnalysisBackgroundService | ExecutionReport's testsPassed/testsFailed are a crude 1/0 stand-in — the sandbox entrypoint reports only a pass/fail boolean, not real per-test counts | Parse the .trx inside the container if real counts matter later |
 | HP-018 | docker/Dockerfile.sandbox | `dotnet restore` inside the sandbox needs network for any real NuGet dependency, but the container runs with `--network none`; for most real candidate repos this means `restore_ok: false` honestly, not a fabricated pass | An offline NuGet cache baked into the image, or an allow-listed restore proxy step (docs/03 section 5) |
-| HP-020 | HerProof.AssessmentWorker | No retry/backoff on GitHubRateLimitException — a rate-limited analysis is marked Failed outright rather than requeued for later (docs/01 section 15 says "queue retry with backoff") | P17 hardening if needed |
+| HP-020 | ProofStack.AssessmentWorker | No retry/backoff on GitHubRateLimitException — a rate-limited analysis is marked Failed outright rather than requeued for later (docs/01 section 15 says "queue retry with backoff") | P17 hardening if needed |
 | HP-023 | AzureSpeechServices | Written against Azure's documented REST contracts, not exercised against a live key in this environment — no Speech__Key available here | Review against a real key before a rehearsal |
 | HP-024 | Voice layer (P11) | No browser-side audio capture, consent screen, or playback UI — needs a real browser and microphone to build and verify meaningfully, neither available in this environment. Text mode (P10) carries the full rubric with no voice at all, so the differentiator isn't blocked, just not demoed with actual speech yet | Before rehearsal, with a real browser |
 | HP-025 | electron-app/src/main/index.ts | Session context (sessionId/assessmentId/candidateId/accessToken) comes from environment variables, not a real OAuth2 PKCE sign-in (ADR-08) | P13, once Assessment/AssessmentSession has an API |
@@ -31,8 +31,10 @@ real implementation.
 | HP-031 | PassportVerificationController.Show | Resolves a share by loading every passport's shares and hashing the given token in memory, rather than querying `passport_shares` by token hash directly | Query `db.PassportShares` directly if candidate count grows past hackathon scale |
 | HP-034 | docs/03-SECURITY-PRIVACY.md section 12 / docs/SECURITY-EXCEPTIONS.md | No CI-wired secrets scanner, no WCAG 2.2 AA audit tooling — all tracked with reasoning in docs/SECURITY-EXCEPTIONS.md rather than silently skipped. (Electron GUI re-verification and the CI pipeline itself are no longer exceptions — see round 5) | Before any real deployment / before the hackathon demo rehearsal |
 | HP-035 | docker/docker-compose.yml (minio service) | `IBlobStore` is named in CLAUDE.md's stack description but was never actually implemented anywhere in the codebase; `scripts/demo-reset.sh` deliberately skips starting minio since nothing uses it yet, to avoid an unnecessary image pull | If/when a real blob store is needed |
-| HP-036 | HerProof.AI/FakeAiService.cs | **Found live, real limitation**: the fake repository-analysis heuristic only ever detects README/markdown files — it has no code-structure detection at all, so it can never produce a finding with a real line reference. Since Thandi's question generation requires a snippet with a real line reference (`SnippetReferenceVerifier`), this means **no real public repository can ever produce a live interview without a real Anthropic API key** — not a voice-specific gap, it blocks the whole repo-to-interview pipeline for any actual code. Confirmed live against octocat/Hello-World and octocat/Spoon-Knife, both real repos, both produced 0 usable questions. The pre-seeded demo interview (P18) bypasses this entirely by inserting InterviewQuestion/Turn/Evaluation rows directly | Set a real `AI__ApiKey`, or extend FakeAiService with a code-aware heuristic if a demo must run live without one |
+| HP-036 | ProofStack.AI/FakeAiService.cs | **Found live, real limitation**: the fake repository-analysis heuristic only ever detects README/markdown files — it has no code-structure detection at all, so it can never produce a finding with a real line reference. Since Thandi's question generation requires a snippet with a real line reference (`SnippetReferenceVerifier`), this means **no real public repository can ever produce a live interview without a real Anthropic API key** — not a voice-specific gap, it blocks the whole repo-to-interview pipeline for any actual code. Confirmed live against octocat/Hello-World and octocat/Spoon-Knife, both real repos, both produced 0 usable questions. The pre-seeded demo interview (P18) bypasses this entirely by inserting InterviewQuestion/Turn/Evaluation rows directly | **Partly resolved**: the interview no longer depends on the fake's own analysis. Questions are built from the deterministic Roslyn/Java findings, which carry real line references, so a real C# or Java repo now produces a grounded, line-cited question even with no key (`EvidenceToInterviewPipelineTests` proves it). Still true: the fake's *repository analysis* only detects READMEs, and its questions are rule-based templates, far less insightful than a real model's. Set `Groq__ApiKey` / `AI__ApiKey` for the real thing |
 | HP-037 | Organisation.VerificationStatus / AdminController | The intended onboarding story for a new employer or bursary partner is: they reach out via the public "Partner with us" form (real, built) → an Administrator receives the inquiry (real, built, `/admin/partner-inquiries`) → the team manually sends them the contact details and documents they need to submit → a real due-diligence/anti-scam and security check runs → only then is the organisation actually onboarded (created + first member added, both real, built). `Organisation.VerificationStatus` (`Unverified`/`Verified`) already exists on the domain model specifically for that last step, but nothing anywhere actually sets it, displays it, or gates anything on it yet — it's a real field with no real action behind it | Add an Admin action to mark an organisation Verified once due diligence is actually done, and surface the status somewhere an Assessor/Candidate/other Recruiter could see it, if that ever becomes a real trust signal worth showing |
+| HP-038 | src/ProofStack.AI/JavaStaticCodeAnalyzer.cs | Java repository evidence is regex/line-pattern matching, not a syntax tree (no readily available Java AST parser for .NET). Comments and string literals are blanked first so commented-out or quoted code isn't counted, but it can't resolve types and will miss unusual formatting. One finding per (competency, file), same as the Roslyn analyzer. Every regex has a 2s timeout because repo content is untrusted | Only if a real Java parser (e.g. a tree-sitter binding) is worth the dependency |
+| HP-039 | RepositoryAnalysisBackgroundService | PARTLY RESOLVED. The repository-analysis sandbox step is now routed by detected language (`SandboxLanguageDetector`), so a Java repo is no longer run through the dotnet image. The Java sandbox only runs `javac *.java` offline with JUnit on the classpath (built for single-folder timed practicals), so a Maven/Gradle project with external dependencies will still report `build_ok: false`. That result describes the sandbox, not the candidate's code; static analysis and the interview are the Java evidence | Build Maven/Gradle projects offline with a pre-warmed dependency cache, if Java build/test results matter |
 
 ## What's real post-P18, round 7 (demo-readiness pass: errors, polish, seed data, auto-publish)
 - **Friendly GitHub errors** (closes HP-019): any non-404/non-rate-limit GitHub API error (a 422 for
@@ -85,7 +87,7 @@ real implementation.
   and it crashed immediately (`Error: module not found: ../shared/events`). Electron's sandboxed
   preload context (`sandbox: true`, a real hardening control, not weakened to fix this) can't use
   relative `require()` of local files at all; it needs a single self-contained bundle. This bug
-  predates this round entirely — it would have broken `window.herproof` (and therefore the whole
+  predates this round entirely — it would have broken `window.proofstack` (and therefore the whole
   agent) from the very first real run, regardless of Monaco or the timer. Fixed with a new
   `bundle-preload` esbuild step (`esbuild --bundle --platform=node --format=cjs`), chained into both
   `dev` and `build`. Confirmed fixed by actually launching the built app: preload now loads with no
@@ -98,7 +100,7 @@ real implementation.
   closes HP-005. An Administrator can search users, grant/revoke Recruiter/Assessor/Partner/
   Administrator roles (audit-logged via `IAuditLogger`), create organisations, and add/remove
   members — adding a Recruiter/Partner org member also grants the matching Identity role, since
-  org membership alone doesn't satisfy `[Authorize(Roles=...)]`. A seeded `admin@demo.herproof.test`
+  org membership alone doesn't satisfy `[Authorize(Roles=...)]`. A seeded `admin@demo.proofstack.test`
   account now exists so this is reachable out of the box. Covered by IDOR tests (anonymous/wrong role).
 - **Real, first-ever end-to-end CI verification**: `.github/workflows/ci.yml` existed from the initial
   scaffold but had never been run. Every step of the `backend` and `electron` jobs was run locally
@@ -124,7 +126,7 @@ real implementation.
   chained into both `dev` and `build`. A real window process launched and stayed alive with no fatal
   errors (only harmless Chromium GPU-cache permission warnings).
 - **Real "Partner with us" intake** (`PartnerController`, `PartnershipInquiry`, new migration):
-  replaces a `mailto:hello@herproof.app` link that left no record of who asked. Public, anonymous,
+  replaces a `mailto:hello@proofstack.app` link that left no record of who asked. Public, anonymous,
   rate-limited (5/min/IP) form at `/partner` creates a `PartnershipInquiry` row, emails a configurable
   `Partner__NotificationEmail` (optional — the inquiry is still saved if unset) via the same
   `IEmailSender` the rest of the app uses, and sends the submitter a confirmation email.
@@ -156,7 +158,7 @@ real implementation.
 The user asked to use only resources with a genuinely free tier, no card required. Two changes:
 - **AI**: added `GroqAiService` (Infrastructure's own HTTP-based pattern, same as AnthropicAiService) over
   Groq's free, OpenAI-compatible chat completions API (console.groq.com, no card). Wired into both
-  HerProof.Web and HerProof.AssessmentWorker with the same precedence everywhere: `Groq:ApiKey` tried
+  ProofStack.Web and ProofStack.AssessmentWorker with the same precedence everywhere: `Groq:ApiKey` tried
   first (free), then `AI:ApiKey` (Anthropic, paid), then `FakeAiService`. Still waiting on the user's
   actual Groq key to go live — code is ready, untested against the real API in this environment.
 - **Voice STT**: replaced the MediaRecorder-records-then-uploads-to-a-server-endpoint design from round 2
@@ -262,7 +264,7 @@ Home/Privacy — no login/logout, no links to Opportunities/Repositories/Passpor
 - IDOR tests (`IdorTests.cs`, 5 tests) covering the assessor dashboard, the evidence pack, and the
   partner/recruiter applications review added in P14-P16, on top of the existing P03
   `AuthorizationMatrixTests` matrix — all passing, with a fixed flaky-test bug along the way: two
-  `IClassFixture<HerProofWebApplicationFactory>` test classes running in parallel on different xUnit
+  `IClassFixture<ProofStackWebApplicationFactory>` test classes running in parallel on different xUnit
   threads triggered a real `WebApplicationFactory` host-resolution race; moved both to one shared
   xUnit collection (`WebAppFactoryCollection`) so they build one factory and never race.
 - Data subject self-service (`DataSubjectController`, CLAUDE.md rule 9/POPIA): `/privacy/export`
@@ -275,7 +277,7 @@ Home/Privacy — no login/logout, no links to Opportunities/Repositories/Passpor
   against the running demo environment, because doing so would have irreversibly anonymised the
   Lerato demo persona used throughout this whole build and every later demo rehearsal — verified by
   code review instead.
-- Transcript retention job (`TranscriptRetentionBackgroundService`, new in HerProof.AssessmentWorker):
+- Transcript retention job (`TranscriptRetentionBackgroundService`, new in ProofStack.AssessmentWorker):
   redacts `interview_turns.transcript_confirmed`/`transcript_raw` past a 180-day window
   (`RetentionPolicy`, 3 tests), via raw SQL rather than EF SaveChanges — the one deliberate, logged,
   narrow exception to `AppendOnlyInterceptor`, since `InterviewTurn` is `IAppendOnly` by design and
@@ -425,8 +427,8 @@ Home/Privacy — no login/logout, no links to Opportunities/Repositories/Passpor
 - Wired into `RepositoryAnalysisBackgroundService`: the previously hardcoded "not executed" stub is now
   a real call through `ISandboxRunner`.
 - Malicious-fixture tests (fork bomb, huge output, network call attempt) exist as required by docs/05
-  P09, gated behind `HERPROOF_SANDBOX_TESTS=1` since they need a real Docker daemon and the built
-  `herproof-sandbox` image — not something CI or every dev machine can assume. They probe the container
+  P09, gated behind `PROOFSTACK_SANDBOX_TESTS=1` since they need a real Docker daemon and the built
+  `proofstack-sandbox` image — not something CI or every dev machine can assume. They probe the container
   boundary directly (shell entrypoint override) rather than through `dotnet restore`, because restore
   needs network the sandbox deliberately doesn't have (see HP-018) — routing a malicious payload through
   a pipeline step that's expected to fail offline anyway would prove nothing.
@@ -491,7 +493,7 @@ Home/Privacy — no login/logout, no links to Opportunities/Repositories/Passpor
 
 ## What's real as of P08
 - Full repository analysis pipeline, async end-to-end: Web enqueues a `Pending` RepositoryAnalysis ->
-  `HerProof.AssessmentWorker`'s `RepositoryAnalysisBackgroundService` claims it with a raw
+  `ProofStack.AssessmentWorker`'s `RepositoryAnalysisBackgroundService` claims it with a raw
   `FOR UPDATE SKIP LOCKED` query (ADR-02) -> fetches content -> redacts secrets -> runs Roslyn static
   analysis (deterministic, anchors the LLM per ADR-09) -> calls the LLM -> verifies every file/line
   reference against the pinned-commit content, discarding anything unverifiable -> persists findings,
@@ -540,7 +542,7 @@ Home/Privacy — no login/logout, no links to Opportunities/Repositories/Passpor
   not a requirement. The keyword mapper is the real, shipped version.
 
 ## What's real as of P05
-- Gap-to-Proof engine (`HerProof.Application.Competencies.GapToProofEngine`): pure, 27-test-covered logic
+- Gap-to-Proof engine (`ProofStack.Application.Competencies.GapToProofEngine`): pure, 27-test-covered logic
   turning an opportunity's requirements + a candidate's competencies into a `GapReport` with one of four
   evidence states per competency — `Demonstrated`, `ClaimedNotAssessed`, `NotDemonstrated`, `NoEvidence`.
 - The non-negotiable rule (CLAUDE.md rule 2) is enforced at two layers, not one: `GapReportItem`'s own
