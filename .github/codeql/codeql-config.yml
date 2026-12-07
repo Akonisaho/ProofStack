@@ -1,0 +1,5 @@
+name: ProofStack CodeQL config
+# Third-party libraries copied into wwwroot/lib (Monaco, jQuery validation, Bootstrap) are scanned
+# by dependency tooling, not by our code analysis.
+paths-ignore:
+  - src/ProofStack.Web/wwwroot/lib
