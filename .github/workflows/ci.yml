@@ -51,6 +51,8 @@ jobs:
           if grep -q "has the following vulnerable packages" vuln.txt; then
             echo "Vulnerable NuGet packages found"; exit 1
           fi
+      - name: Install a font for the PDF export tests
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-liberation
       - name: Test with coverage
         run: >
           dotnet test ProofStack.sln --no-build --configuration Release

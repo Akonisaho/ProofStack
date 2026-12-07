@@ -24,5 +24,9 @@ ENV ASPNETCORE_ENVIRONMENT=Production
 ENV ASPNETCORE_URLS=http://+:8080
 EXPOSE 8080
 COPY --from=build /app/publish .
+# Passport and interview PDFs need a font file (see PdfFontResolver).
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends fonts-liberation \
+    && rm -rf /var/lib/apt/lists/*
 USER $APP_UID
 ENTRYPOINT ["dotnet", "ProofStack.Web.dll"]

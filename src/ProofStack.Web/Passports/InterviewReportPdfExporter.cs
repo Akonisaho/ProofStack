@@ -22,6 +22,7 @@ internal static class InterviewReportPdfExporter
 
     public static byte[] Export(string candidateName, Interview interview, IReadOnlyDictionary<Guid, string> competencyNames, string? verifyUrl = null)
     {
+        PdfFontResolver.EnsureRegistered();
         using var document = new PdfDocument();
         var page = document.AddPage();
         var gfx = XGraphics.FromPdfPage(page);

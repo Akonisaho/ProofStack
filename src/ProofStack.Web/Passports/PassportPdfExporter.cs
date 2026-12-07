@@ -22,6 +22,7 @@ internal static class PassportPdfExporter
         IReadOnlyList<(string CompetencyName, string CredentialIdentifier, DateTime IssuedAtUtc, DateTime? ValidUntilUtc, string Status)> credentials,
         string? verifyUrl = null)
     {
+        PdfFontResolver.EnsureRegistered();
         using var document = new PdfDocument();
         var page = document.AddPage();
         var gfx = XGraphics.FromPdfPage(page);
