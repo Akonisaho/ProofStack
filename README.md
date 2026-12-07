@@ -4,6 +4,8 @@
 
 **Verified software skills, proven from a developer's own code and approved by a human assessor.**
 
+[![CI](https://github.com/Akonisaho/ProofStack/actions/workflows/ci.yml/badge.svg)](https://github.com/Akonisaho/ProofStack/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/Akonisaho/ProofStack/actions/workflows/codeql.yml/badge.svg)](https://github.com/Akonisaho/ProofStack/actions/workflows/codeql.yml)
 ![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet&logoColor=white)
 ![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-MVC_+_Web_API-512BD4)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-EF_Core-336791?logo=postgresql&logoColor=white)
@@ -486,4 +488,5 @@ Tracked in detail in [docs/STUBS.md](docs/STUBS.md).
 | [docs/04-CICD-DEVSECOPS.md](docs/04-CICD-DEVSECOPS.md) | Pipelines and security gates |
 | [docs/06-AI-INTERVIEWER-SPEC.md](docs/06-AI-INTERVIEWER-SPEC.md) | How the interviewer works and what it may never do |
 | [docs/07-ELECTRON-AGENT-SPEC.md](docs/07-ELECTRON-AGENT-SPEC.md) | The transparent integrity agent |
+| [docs/SECURITY-NOTES.md](docs/SECURITY-NOTES.md) | CodeQL rules excluded after review, and why |
 | [docs/STUBS.md](docs/STUBS.md) | Known stubs and limits |

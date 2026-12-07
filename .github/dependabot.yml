@@ -1,4 +1,5 @@
 version: 2
+# Major-version jumps (for example .NET 8 to 11) are upgraded by hand, deliberately.
 updates:
   - package-ecosystem: nuget
     directory: "/"
@@ -7,12 +8,18 @@ updates:
     groups:
       microsoft:
         patterns: ["Microsoft.*", "System.*"]
-    open-pull-requests-limit: 10
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: "/electron-app"
     schedule:
       interval: weekly
-    open-pull-requests-limit: 10
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
@@ -21,3 +28,6 @@ updates:
     directory: "/docker"
     schedule:
       interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
