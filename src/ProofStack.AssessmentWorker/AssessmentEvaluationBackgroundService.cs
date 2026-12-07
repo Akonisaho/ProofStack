@@ -1,4 +1,6 @@
 using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using ProofStack.Application.Assessments;
 using ProofStack.Application.Repositories;
 using ProofStack.Application.Sandbox;
@@ -6,8 +8,6 @@ using ProofStack.Domain.Assessments;
 using ProofStack.Domain.Competencies;
 using ProofStack.Domain.Notifications;
 using ProofStack.Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace ProofStack.AssessmentWorker;
 

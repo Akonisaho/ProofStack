@@ -1,11 +1,11 @@
 using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using ProofStack.AI;
 using ProofStack.Application.Repositories;
 using ProofStack.Application.Sandbox;
 using ProofStack.Domain.Repositories;
 using ProofStack.Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace ProofStack.AssessmentWorker;
 

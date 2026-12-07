@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using ProofStack.Application.Verification;
 using ProofStack.Domain.Competencies;
 using ProofStack.Domain.Identity;
@@ -5,8 +7,6 @@ using ProofStack.Domain.Passports;
 using ProofStack.Domain.Verification;
 using ProofStack.Infrastructure.Identity;
 using ProofStack.Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
 namespace ProofStack.Integration.Tests;

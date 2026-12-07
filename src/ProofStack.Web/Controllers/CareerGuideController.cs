@@ -1,7 +1,7 @@
-using ProofStack.AI;
-using ProofStack.Domain.Identity;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using ProofStack.AI;
+using ProofStack.Domain.Identity;
 
 namespace ProofStack.Web.Controllers;
 

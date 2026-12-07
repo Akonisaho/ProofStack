@@ -1,7 +1,7 @@
+using Microsoft.Extensions.DependencyInjection;
 using ProofStack.Domain.Identity;
 using ProofStack.Domain.Opportunities;
 using ProofStack.Infrastructure.Persistence;
-using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
 namespace ProofStack.Integration.Tests;

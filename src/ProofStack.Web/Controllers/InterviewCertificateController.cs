@@ -1,10 +1,10 @@
-using ProofStack.Domain.Interviews;
-using ProofStack.Infrastructure.Persistence;
-using ProofStack.Web.Models.Interviews;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+using ProofStack.Domain.Interviews;
+using ProofStack.Infrastructure.Persistence;
+using ProofStack.Web.Models.Interviews;
 
 namespace ProofStack.Web.Controllers;
 

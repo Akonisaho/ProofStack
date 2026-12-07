@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using ProofStack.AI;
 using ProofStack.Application.AI;
 using ProofStack.Application.Audit;
@@ -8,7 +9,6 @@ using ProofStack.Infrastructure.Audit;
 using ProofStack.Infrastructure.Persistence;
 using ProofStack.Infrastructure.Repositories;
 using ProofStack.Infrastructure.Sandbox;
-using Microsoft.EntityFrameworkCore;
 using Serilog;
 
 ProofStack.Infrastructure.Configuration.EnvFileLoader.LoadFromNearestEnvFile(AppContext.BaseDirectory);

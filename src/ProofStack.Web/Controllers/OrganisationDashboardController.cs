@@ -1,11 +1,11 @@
 using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using ProofStack.Application.Authorization;
 using ProofStack.Domain.Opportunities;
 using ProofStack.Infrastructure.Persistence;
 using ProofStack.Web.Models.Opportunities;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace ProofStack.Web.Controllers;
 

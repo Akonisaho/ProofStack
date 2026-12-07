@@ -1,6 +1,6 @@
-using ProofStack.Domain.Common;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
+using ProofStack.Domain.Common;
 
 namespace ProofStack.Infrastructure.Persistence;
 

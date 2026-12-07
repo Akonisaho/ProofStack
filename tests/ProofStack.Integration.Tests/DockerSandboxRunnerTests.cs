@@ -1,6 +1,6 @@
-using ProofStack.Infrastructure.Sandbox;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
+using ProofStack.Infrastructure.Sandbox;
 using Xunit;
 
 namespace ProofStack.Integration.Tests;

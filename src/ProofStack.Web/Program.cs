@@ -1,4 +1,11 @@
 using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization.Policy;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using ProofStack.AI;
 using ProofStack.Application.AI;
 using ProofStack.Application.Assessments;
@@ -16,13 +23,6 @@ using ProofStack.Infrastructure.Persistence;
 using ProofStack.Infrastructure.Repositories;
 using ProofStack.Infrastructure.Speech;
 using ProofStack.Web.Authorization;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Authorization.Policy;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.RateLimiting;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Caching.Memory;
 using Serilog;
 
 Log.Logger = new LoggerConfiguration()

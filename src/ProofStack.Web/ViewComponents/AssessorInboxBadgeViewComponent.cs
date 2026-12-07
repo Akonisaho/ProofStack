@@ -1,8 +1,8 @@
 using System.Security.Claims;
-using ProofStack.Domain.Competencies;
-using ProofStack.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using ProofStack.Domain.Competencies;
+using ProofStack.Infrastructure.Persistence;
 
 namespace ProofStack.Web.ViewComponents;
 

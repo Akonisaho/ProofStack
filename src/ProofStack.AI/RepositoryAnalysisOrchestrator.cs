@@ -1,7 +1,7 @@
 using System.Text.Json;
+using Microsoft.Extensions.Logging;
 using ProofStack.Application.AI;
 using ProofStack.Application.Repositories;
-using Microsoft.Extensions.Logging;
 
 namespace ProofStack.AI;
 

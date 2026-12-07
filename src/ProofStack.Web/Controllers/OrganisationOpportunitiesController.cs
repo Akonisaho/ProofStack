@@ -1,5 +1,9 @@
 using System.Security.Claims;
 using System.Text.Json;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using ProofStack.Application.Authorization;
 using ProofStack.Application.Opportunities;
 using ProofStack.Domain.Assessments;
@@ -7,10 +11,6 @@ using ProofStack.Domain.Notifications;
 using ProofStack.Domain.Opportunities;
 using ProofStack.Infrastructure.Persistence;
 using ProofStack.Web.Models.Opportunities;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
 
 namespace ProofStack.Web.Controllers;
 

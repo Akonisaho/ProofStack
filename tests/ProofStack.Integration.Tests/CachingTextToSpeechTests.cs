@@ -1,6 +1,6 @@
+using Microsoft.Extensions.Caching.Memory;
 using ProofStack.Application.Speech;
 using ProofStack.Infrastructure.Speech;
-using Microsoft.Extensions.Caching.Memory;
 using Xunit;
 
 namespace ProofStack.Integration.Tests;

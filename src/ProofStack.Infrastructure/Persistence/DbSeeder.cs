@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using ProofStack.Application.Assessments;
 using ProofStack.Application.Passports;
 using ProofStack.Application.Verification;
@@ -9,8 +11,6 @@ using ProofStack.Domain.Opportunities;
 using ProofStack.Domain.Repositories;
 using ProofStack.Domain.Verification;
 using ProofStack.Infrastructure.Identity;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
 
 namespace ProofStack.Infrastructure.Persistence;
 

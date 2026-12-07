@@ -1,8 +1,8 @@
 using System.Text.Json;
-using ProofStack.Domain.Passports;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using ProofStack.Domain.Passports;
 
 namespace ProofStack.Infrastructure.Persistence.Configurations;
 

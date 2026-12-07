@@ -1,9 +1,9 @@
 using System.Text.Json;
-using ProofStack.Application.Assessments;
-using ProofStack.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using ProofStack.Application.Assessments;
+using ProofStack.Infrastructure.Persistence;
 
 namespace ProofStack.Web.Controllers.Api;
 

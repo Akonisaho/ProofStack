@@ -1,7 +1,7 @@
-using ProofStack.Domain.Opportunities;
-using ProofStack.Domain.Passports;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using ProofStack.Domain.Opportunities;
+using ProofStack.Domain.Passports;
 
 namespace ProofStack.Infrastructure.Persistence.Configurations;
 

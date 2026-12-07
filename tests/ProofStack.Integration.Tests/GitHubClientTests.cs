@@ -1,8 +1,8 @@
 using System.Net;
 using System.Text;
+using Microsoft.Extensions.Caching.Memory;
 using ProofStack.Application.Repositories;
 using ProofStack.Infrastructure.Repositories;
-using Microsoft.Extensions.Caching.Memory;
 using Xunit;
 
 namespace ProofStack.Integration.Tests;

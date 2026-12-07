@@ -1,4 +1,10 @@
 using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 using ProofStack.AI;
 using ProofStack.Application.Interviews;
 using ProofStack.Application.Repositories;
@@ -12,12 +18,6 @@ using ProofStack.Domain.Repositories;
 using ProofStack.Infrastructure.Persistence;
 using ProofStack.Web.Filters;
 using ProofStack.Web.Models.Interviews;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.RateLimiting;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Logging;
 
 namespace ProofStack.Web.Controllers;
 

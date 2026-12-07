@@ -1,5 +1,10 @@
 using System.Text;
 using System.Text.Encodings.Web;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.AspNetCore.WebUtilities;
 using ProofStack.Application.Audit;
 using ProofStack.Application.Notifications;
 using ProofStack.Domain.Identity;
@@ -7,11 +12,6 @@ using ProofStack.Infrastructure.Identity;
 using ProofStack.Infrastructure.Notifications;
 using ProofStack.Infrastructure.Persistence;
 using ProofStack.Web.Models.Account;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.RateLimiting;
-using Microsoft.AspNetCore.WebUtilities;
 
 namespace ProofStack.Web.Controllers;
 

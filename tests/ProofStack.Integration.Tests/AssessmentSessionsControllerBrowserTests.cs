@@ -1,10 +1,10 @@
 using System.Net.Http.Json;
 using System.Text.RegularExpressions;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using ProofStack.Domain.Assessments;
 using ProofStack.Domain.Identity;
 using ProofStack.Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
 namespace ProofStack.Integration.Tests;

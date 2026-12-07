@@ -1,6 +1,6 @@
+using Microsoft.EntityFrameworkCore;
 using ProofStack.Domain.Consent;
 using ProofStack.Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
 using Xunit;
 
 namespace ProofStack.Integration.Tests;

@@ -1,12 +1,12 @@
 using System.Security.Claims;
-using ProofStack.Application.Passports;
-using ProofStack.Domain.Identity;
-using ProofStack.Infrastructure.Persistence;
-using ProofStack.Web.Models.Passports;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+using ProofStack.Application.Passports;
+using ProofStack.Domain.Identity;
+using ProofStack.Infrastructure.Persistence;
+using ProofStack.Web.Models.Passports;
 
 namespace ProofStack.Web.Controllers;
 

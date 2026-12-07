@@ -1,11 +1,11 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using ProofStack.Application.Notifications;
 using ProofStack.Domain.Partnerships;
 using ProofStack.Infrastructure.Notifications;
 using ProofStack.Infrastructure.Persistence;
 using ProofStack.Web.Models.Partnerships;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.RateLimiting;
 
 namespace ProofStack.Web.Controllers;
 

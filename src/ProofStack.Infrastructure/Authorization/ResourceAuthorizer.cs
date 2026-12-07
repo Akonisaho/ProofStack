@@ -1,7 +1,7 @@
 using System.Security.Claims;
+using Microsoft.EntityFrameworkCore;
 using ProofStack.Application.Authorization;
 using ProofStack.Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
 
 namespace ProofStack.Infrastructure.Authorization;
 

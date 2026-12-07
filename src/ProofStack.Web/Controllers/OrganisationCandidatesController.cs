@@ -1,12 +1,12 @@
 using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using ProofStack.Domain.Identity;
 using ProofStack.Domain.Notifications;
 using ProofStack.Domain.Passports;
 using ProofStack.Infrastructure.Persistence;
 using ProofStack.Web.Models.Identity;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace ProofStack.Web.Controllers;
 

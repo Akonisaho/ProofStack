@@ -1,6 +1,6 @@
-using ProofStack.Domain.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using ProofStack.Domain.Identity;
 
 namespace ProofStack.Infrastructure.Persistence.Configurations;
 

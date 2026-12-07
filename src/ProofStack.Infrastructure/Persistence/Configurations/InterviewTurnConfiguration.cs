@@ -1,6 +1,6 @@
-using ProofStack.Domain.Interviews;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using ProofStack.Domain.Interviews;
 
 namespace ProofStack.Infrastructure.Persistence.Configurations;
 

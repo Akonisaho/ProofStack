@@ -1,7 +1,7 @@
-using ProofStack.Application.Audit;
-using ProofStack.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using ProofStack.Application.Audit;
+using ProofStack.Infrastructure.Persistence;
 
 namespace ProofStack.AssessmentWorker;
 

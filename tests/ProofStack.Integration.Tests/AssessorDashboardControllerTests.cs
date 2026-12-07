@@ -1,10 +1,10 @@
 using System.Text.RegularExpressions;
+using Microsoft.Extensions.DependencyInjection;
 using ProofStack.Domain.Competencies;
 using ProofStack.Domain.Identity;
 using ProofStack.Domain.Verification;
 using ProofStack.Infrastructure.Identity;
 using ProofStack.Infrastructure.Persistence;
-using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
 namespace ProofStack.Integration.Tests;

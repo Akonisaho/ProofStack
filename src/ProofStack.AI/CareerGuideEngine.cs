@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using ProofStack.Application.AI;
 using Microsoft.Extensions.Logging;
+using ProofStack.Application.AI;
 
 namespace ProofStack.AI;
 

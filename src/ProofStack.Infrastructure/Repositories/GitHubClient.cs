@@ -1,8 +1,8 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json.Serialization;
-using ProofStack.Application.Repositories;
 using Microsoft.Extensions.Caching.Memory;
+using ProofStack.Application.Repositories;
 
 namespace ProofStack.Infrastructure.Repositories;
 

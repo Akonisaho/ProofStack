@@ -1,9 +1,9 @@
 using System.Security.Claims;
 using System.Text.Json;
-using ProofStack.Application.Audit;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authorization.Policy;
 using Microsoft.AspNetCore.Http;
+using ProofStack.Application.Audit;
 
 namespace ProofStack.Web.Authorization;
 

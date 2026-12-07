@@ -1,7 +1,7 @@
 using System.Net.Mail;
-using ProofStack.Application.Notifications;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
+using ProofStack.Application.Notifications;
 
 namespace ProofStack.Infrastructure.Notifications;
 

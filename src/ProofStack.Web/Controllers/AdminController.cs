@@ -1,5 +1,9 @@
 using System.Security.Claims;
 using System.Text.Json;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using ProofStack.Application.Audit;
 using ProofStack.Domain.Identity;
 using ProofStack.Domain.Partnerships;
@@ -7,10 +11,6 @@ using ProofStack.Infrastructure.Identity;
 using ProofStack.Infrastructure.Persistence;
 using ProofStack.Web.Authorization;
 using ProofStack.Web.Models.Admin;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace ProofStack.Web.Controllers;
 

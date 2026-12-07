@@ -1,9 +1,9 @@
 using System.Net.Http.Json;
+using Microsoft.Extensions.DependencyInjection;
 using ProofStack.Application.Assessments;
 using ProofStack.Domain.Assessments;
 using ProofStack.Infrastructure.Persistence;
 using ProofStack.Web.Controllers.Api;
-using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
 namespace ProofStack.Integration.Tests;
